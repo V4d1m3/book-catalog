@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Catalog</title>
+  <!-- <link rel="stylesheet" href="./styles/style.css"> -->
+  <link rel="icon" href="/assets/book.svg" type="image/svg+xml">    
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <img src="/assets/book.svg" alt="Book Icon" class="logo-icon">
+            <div>
+              <h3>Book Catalog</h3> 
+              <p class="header-subtitle">Discover your new favorite book</p>
+            </div>                        
+                                    
+          </div>
+          <div class="header-actions">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+              <img src="/assets/sun.svg" alt="Sun Icon" id="theme-icon" class="theme-icon">
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+      
+    <main class="main">
+      <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+          <h1 class="hero-title">Discover Your Next Favorite Book</h1>
+          <p class="hero-subtitle">Search millions of books from Open Library</p>
+            
+          <!-- Search Section -->
+          <div class="search-section">
+            <div class="search-box">
+              <div class="search-input-wrapper">
+                <img src="/assets/search.svg" alt="Search" class="search-icon">
+                <input 
+                  type="text" 
+                  id="search-input" 
+                  placeholder="Search by title, author, or keyword..."
+                  class="search-input"
+                >                                
+              </div>
+              <button id="search-btn" class="search-btn">
+                Search
+              </button>
+            </div>
+
+            <div class="search-hint">
+              Press Enter or click Search
+            </div>
+              
+            <!-- Filter Section -->
+            <div class="filter-section">
+              <select id="author-filter" class="filter-select">
+                <option value="">All Authors</option>
+              </select>
+            </div>
+          </div>
+        </section>
+          
+        <!-- Tabs Navigation -->
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="search">
+            <img src="/assets/book.svg" alt="Book" class="tab-icon">
+            <span>Search Results</span>
+            <span class="tab-count" id="search-count">0</span>
+          </button>
+          <button class="tab-btn" data-tab="favorites">
+            <img src="/assets/heart.svg" alt="Heart" class="tab-icon">
+            <span>Favorites</span>
+            <span class="tab-count" id="favorites-count">0</span>
+          </button>
+        </div>
+          
+        <!-- Content Sections -->
+        <div class="content-sections">
+            <!-- Search Results -->
+          <section id="search" class="content-section active">
+            <div class="section-header">
+              <h3>Search Results</h3>
+              <div class="loading-spinner" id="loading">
+                <div class="spinner"></div>
+                <span>Loading books...</span>
+              </div>
+            </div>
+              
+            <div class="error-message" id="error"></div>
+              
+            <div class="empty-state" id="empty-search">
+              <img src="/assets/search.svg" alt="Search" class="empty-icon">
+              <h4>Start Your Search</h4>
+              <p>Enter a book title, author, or keyword to find books</p>
+            </div>
+              
+            <div class="books-grid" id="books-grid"></div>
+          </section>
+            
+          <!-- Favorites -->
+          <section id="favorites" class="content-section">
+            <div class="section-header">
+              <h3>Your Favorite Books</h3>
+            </div>
+              
+            <div class="empty-state" id="empty-favorites">
+              <img src="/assets/heart.svg" alt="Heart" class="empty-icon">
+              <h4>No Favorites Yet</h4>
+              <p>Books you add to favorites will appear here</p>
+            </div>
+              
+            <div class="books-grid" id="favorites-grid"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+      
+    <footer class="footer">
+      <div class="container">
+        <p>Powered by <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library API</a></p>
+        <p class="footer-note">All book data provided by Open Library</p>
+      </div>
+    </footer>
+  </div>
+    
+  <script type="module" src="./index.js"></script>
+</body>
+</html>
