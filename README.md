@@ -44,7 +44,7 @@ npm run build
 
 The optimized build will be generated in the `dist` folder with:
 - `index.html` - Main HTML file
-- `assets/` - Folder containing optimized JavaScript and CSS files
+- `index.js` - Main JS script
 - `assets/` - Folder containing SVG icons and images
 
 ### Preview Production Build
